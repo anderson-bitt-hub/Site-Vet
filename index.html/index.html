@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabriela Mazzotti | Médica Veterinária</title>
+    <meta name="description" content="Gabriela Mazzotti - Médica Veterinária especializada em cuidados com pequenos animais.">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="fade-page">
+
+<header>
+    <div class="logo">
+        <img src="img/logo.jfif" alt="Logo">
+    </div>
+
+    <!-- BOTÃO MOBILE -->
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Abrir menu">☰</button>
+
+    <nav id="nav-menu">
+        <ul>
+            <li><a href="index.html" class="active-link">Home</a></li>
+            <li><a href="servicos.html">Serviços</a></li>
+            <li><a href="visitas.html">Visitas</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="home">
+    <div class="list">
+        <!-- ITEM 1 -->
+        <section class="item active">
+            <div class="product-img">
+                <img src="img/consulta.jpeg" alt="Gabriela com seus animais de estimação" loading="lazy">
+            </div>
+            <div class="content">
+                <p class="product-tag">Atendimento Veterinário</p>
+                <h3 class="product-name">Cuidado Completo</h3>
+                <p class="description">Atendimento clínico com carinho, responsabilidade e dedicação ao seu pet.</p>
+                <a href="contato.html" class="btn">Saiba Mais</a>
+            </div>
+        </section>
+        <!-- ITEM 2  -->
+        <section class="item">
+            <div class="product-img">
+                <img src="img/visitas2.jpeg" alt="Gabriela cuidando de um pet durante uma visita" loading="lazy">
+            </div>
+            <div class="content">
+                <p class="product-tag">Vai viajar?</p>
+                <h3 class="product-name">Visitas em Casa</h3>
+                <p class="description">Duas visitas por dia para alimentar, dar medicação e brincar com seu pet, com o cuidado de uma médica veterinária.</p>
+                <a href="visitas.html" class="btn">Pedir Orçamento</a>
+            </div>
+        </section>
+        <!-- ITEM 3 -->
+        <section class="item">
+            <div class="product-img">
+                <img src="img/consulta2.jpeg" alt="Gabriela com a Koda" loading="lazy">
+            </div>
+            <div class="content">
+                <p class="product-tag">Protocolos Individuais Conforme o Paciente</p>
+                <h3 class="product-name">Saúde Preventiva</h3>
+                <p class="description">Acompanhamento completo para garantir qualidade de vida ao seu animal.</p>
+                <a href="contato.html" class="btn">Agendar Consulta</a>
+            </div>
+        </section>
+        <!-- ITEM 4 -->
+        <section class="item">
+            <div class="product-img">
+                <img src="img/ela.jpeg" alt="Gabriela realizando atendimento" loading="lazy" class="img-ajuste-topo">
+            </div>
+            <div class="content">
+                <p class="product-tag">Amor e Dedicação</p>
+                <h3 class="product-name">Bem-estar Animal</h3>
+                <p class="description">Tratamentos personalizados com foco no conforto e recuperação do seu pet.</p>
+                <a href="contato.html" class="btn">Entrar em Contato</a>
+            </div>
+        </section>
+    </div>
+
+    <div class="arrows">
+        <button class="arrow-btn" id="prev" aria-label="Anterior">◀</button>
+        <button class="arrow-btn" id="next" aria-label="Próximo">▶</button>
+    </div>
+
+    <div class="indicators">
+        <div class="numbers">01</div>
+        <div class="dots">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    &copy; 2027 Gabriela Mazzotti. Todos os direitos reservados.
+</footer>
+
+<script src="scripts.js"></script>
+</body>
+</html>

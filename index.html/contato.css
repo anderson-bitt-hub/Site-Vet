@@ -1,0 +1,210 @@
+/* ================= CONTATO ================= */
+
+/* A estrutura da página (rodapé sempre no fim da tela) agora fica
+   no style.css e vale para todas as páginas. */
+
+/* Título da página */
+.titulo-contatos {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+
+/* FOTO REDONDA DA VETERINÁRIA */
+.foto-veterinaria {
+    display: flex;
+    justify-content: center; 
+    margin-bottom: 25px;
+}
+
+.foto-veterinaria img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%; 
+    border: 4px solid var(--cor-destaque);
+    box-shadow: 0 10px 25px rgba(31, 47, 102, 0.25);
+    transition: transform 0.3s ease; 
+}
+
+.foto-veterinaria img:hover {
+    transform: scale(1.05); 
+}
+
+/* Conteúdo da página centralizado */
+.pagina-contatos {
+    text-align: center;
+}
+
+/* TEXTO DE CONTATO */
+.pagina-contatos p {
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* ================= REDES SOCIAIS ================= */
+.redes-sociais {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+/* Ícones dentro dos links */
+.redes-sociais a img {
+    width: 45px;
+    height: 45px;
+    transition: transform 0.3s ease; 
+}
+
+.redes-sociais a img:hover {
+    transform: scale(1.2);
+}
+
+
+/* ================= INSTAGRAM BOTÃO ================= */
+
+.texto-instagram {
+    color: var(--cor-primaria);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* BOTÃO */
+.instagram-btn {
+    display: flex;
+    align-items: center;
+    background: #962fbf;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+/* ÍCONE */
+.instagram-btn img {
+    width: 22px;
+    height: 22px;
+}
+
+/* HOVER */
+.instagram-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(31, 47, 102, 0.3);
+}
+
+
+
+
+/* ================= BOTÃO FIXO WHATSAPP ================= */
+
+/* Botão flutuante no canto inferior direito */
+.whatsapp-fixo {
+    position: fixed; /* sempre visível */
+    bottom: 20px; /* distância do rodapé */
+    right: 20px;  /* distância da lateral */
+    width: 60px;  /* tamanho do botão */
+    height: 60px;
+    border-radius: 50%; /* círculo perfeito */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); /* sombra suave */
+    z-index: 999; /* fica na frente de tudo */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden; /* garante que a imagem não ultrapasse o círculo */
+}
+
+/* Ícone dentro do botão */
+.whatsapp-fixo img {
+    width: 100%; /* ocupa todo o botão */
+    height: 100%;
+    object-fit: cover; /* preenche sem distorcer */
+    border-radius: 50%; /* mantém o círculo */
+    transition: transform 0.3s ease; /* animação hover */
+}
+
+/* Hover do botão: sobe e aumenta levemente */
+.whatsapp-fixo:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); /* brilho suave */
+}
+
+
+.foto-veterinaria img,
+.redes-sociais a img,
+.whatsapp-fixo img {
+    will-change: transform;
+}
+
+
+/* ================= RESPONSIVO ================= */
+
+/* TABLETS E TELAS MÉDIAS */
+@media (max-width: 768px) {
+    .pagina-contatos {
+        padding: 120px 5% 60px 5%;
+    }
+
+    .foto-veterinaria img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .pagina-contatos p {
+        font-size: 1rem;
+    }
+
+    /* Ajusta ícones de redes sociais */
+    .redes-sociais a img {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* Ajusta botão WhatsApp */
+    .whatsapp-fixo {
+        width: 50px;
+        height: 50px;
+        bottom: 15px;
+        right: 15px;
+    }
+}
+
+/* CELULARES PEQUENOS */
+@media (max-width: 480px) {
+
+    .titulo-contatos {
+        font-size: 2rem;
+    }
+
+    .foto-veterinaria img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .pagina-contatos p {
+        font-size: 0.95rem;
+    }
+
+    /* Ícones redes sociais menores */
+    .redes-sociais a img {
+        width: 35px;
+        height: 35px;
+    }
+
+    /* Botão WhatsApp menor e mais próximo das bordas */
+    .whatsapp-fixo {
+        width: 45px;
+        height: 45px;
+        bottom: 10px;
+        right: 10px;
+    }
+}

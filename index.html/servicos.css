@@ -1,0 +1,159 @@
+/* ==========================================================
+   PÁGINA DE SERVIÇOS
+   Usa as variáveis definidas em style.css (:root)
+   ========================================================== */
+
+.pagina-servicos {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* ================= CABEÇALHO ================= */
+.titulo-servicos {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--cor-primaria);
+}
+
+.intro-servicos {
+    margin-top: 12px;
+    max-width: 650px;
+    line-height: 1.7;
+    color: var(--cor-primaria);
+}
+
+/* ================= LISTA EMPILHADA ================= */
+.servicos-container {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.servico-card {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 20px;
+    background: var(--cor-superficie);
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(31, 47, 102, 0.15);
+    color: var(--cor-primaria);
+}
+
+/* Alterna a posição da foto: esquerda, direita, esquerda... */
+.servico-card:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.servico-card img {
+    flex: 0 0 40%;
+    width: 40%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.servico-texto {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.servico-texto h3 {
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.servico-texto p {
+    line-height: 1.7;
+}
+
+/* ================= ETIQUETAS (onde é feito) ================= */
+.servico-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.servico-tags li {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(31, 47, 102, 0.1);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.servico-tags .tag-destaque {
+    background: var(--cor-destaque);
+}
+
+/* ================= CARD EM DESTAQUE (VISITAS) ================= */
+.servico-destaque {
+    border: 3px solid var(--cor-destaque);
+}
+
+/* ================= FECHAMENTO ================= */
+.servicos-contato {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 32px 24px;
+    text-align: center;
+    background: var(--cor-superficie);
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(31, 47, 102, 0.15);
+    color: var(--cor-primaria);
+}
+
+.servicos-contato h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.servicos-contato .btn {
+    margin-top: 6px;
+}
+
+/* ================= RESPONSIVO ================= */
+@media (max-width: 768px) {
+
+    .pagina-servicos {
+        padding-top: 24px;
+        gap: 32px;
+    }
+
+    .titulo-servicos {
+        font-size: 1.7rem;
+    }
+
+    /* No celular: foto em cima, texto embaixo, sem alternar */
+    .servico-card,
+    .servico-card:nth-child(even) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+        padding: 16px;
+    }
+
+    .servico-card img {
+        flex: none;
+        width: 100%;
+    }
+
+    .servico-texto h3 {
+        font-size: 1.35rem;
+    }
+
+    .servico-texto .btn {
+        align-self: stretch;
+        text-align: center;
+    }
+}

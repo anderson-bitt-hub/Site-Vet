@@ -1,0 +1,181 @@
+/* ========================== SOBRE ========================== */
+.sobre-page {
+    padding: 100px 10% 100px 10%;
+    /* aumenta espaço no topo para header fixo */
+    display: flex;
+    justify-content: center;
+    /* centraliza horizontalmente o container */
+    align-items: center;
+    /* centraliza verticalmente */
+    flex-direction: column;
+    /* permite empilhar em telas menores */
+    position: relative;
+    z-index: 1;
+}
+
+.sobre-container {
+    display: flex;
+    gap: 30px;
+    /* reduz o espaço entre imagem e texto */
+    align-items: center;
+    /* alinha verticalmente imagem e texto */
+    justify-content: center;
+    flex-wrap: wrap;
+    /* permite quebra de linha em telas menores */
+    width: 100%;
+    max-width: 1200px;
+    /* limita a largura do conteúdo */
+}
+
+.sobre-img {
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sobre-img img {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(255, 216, 77, 0.3);
+    object-fit: cover;
+}
+
+.sobre-texto {
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+}
+
+.sobre-texto h2 {
+    font-size: 2.5rem;
+    color: var(--cor-destaque);
+    margin-bottom: 15px;
+}
+
+.destaque {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--cor-texto-principal);
+    margin-bottom: 20px;
+}
+
+.sobre-texto p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    color: var(--cor-texto-principal);
+}
+
+.info-lista {
+    margin-top: 15px;
+    padding-left: 20px;
+}
+
+.info-lista li {
+    margin-bottom: 10px;
+    font-weight: 500;
+    color: var(--cor-texto-principal);
+}
+
+/* ================= PARCERIAS ================= */
+
+.parcerias {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.titulo-parcerias {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: var(--cor-destaque);
+}
+
+.subtitulo-parcerias {
+    margin-bottom: 50px;
+    font-weight: 500;
+    opacity: 0.8;
+    color: #1f2f66;
+}
+
+/* GRID PRINCIPAL */
+.logos-parcerias {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 40px;
+    justify-items: center;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* BOLAS */
+.logo-item {
+    width: 100%;
+    max-width: 150px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: transparent;
+    padding: 6px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.logo-item:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 12px 30px rgba(255,216,77,0.5);
+}
+
+.logo-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;   
+    border-radius: 50%;
+    transition: 0.3s ease;
+}
+/* ========================== RESPONSIVIDADE ========================== */
+
+/* ========================== RESPONSIVIDADE ========================== */
+
+/* NOTEBOOK */
+@media (max-width: 1200px) {
+    .logos-parcerias {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* TABLET */
+@media (max-width: 992px) {
+    .logos-parcerias {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+}
+
+/* CELULAR: 2 por linha */
+@media (max-width: 768px) {
+    .parcerias {
+        padding: 50px 16px;
+    }
+
+    .logos-parcerias {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+/* CELULAR PEQUENO: continua 2 por linha */
+@media (max-width: 400px) {
+    .logos-parcerias {
+        gap: 14px;
+    }
+}

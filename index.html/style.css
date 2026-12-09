@@ -1,0 +1,770 @@
+/* ========================== VARIÁVEIS ========================== */
+:root {
+    /* Fundo: degradê do cartaz (lilás/rosa -> lavanda clara -> azul-céu) */
+    --cor-fundo-1: #AB93C9;
+    --cor-fundo-2: #C4AAD7;
+    --cor-fundo-3: #F3F6F9;
+    --cor-fundo-4: #95D5DC;
+    --cor-fundo-5: #7CC7D1;
+
+    /* Texto e elementos escuros: azul-marinho do cartaz */
+    --cor-primaria: #1f2f66;
+    --cor-texto-principal: #1f2f66;
+
+    /* Destaque: laranja do título do cartaz */
+    --cor-destaque: #f7931e;
+    --cor-destaque-rgb: 247, 147, 30;
+    --cor-destaque-texto: #b84f00;   /* laranja escuro, legível como texto sobre fundo claro */
+
+    /* Superfícies translúcidas (header, rodapé, menu mobile) */
+    --cor-superficie: rgba(255, 255, 255, 0.6);
+    --cor-superficie-forte: rgba(255, 255, 255, 0.98); /* menu mobile: quase opaco p/ nada vazar por trás */
+
+    --gradiente-fundo: linear-gradient(
+        135deg,
+        var(--cor-fundo-1) 0%,
+        var(--cor-fundo-2) 28%,
+        var(--cor-fundo-3) 50%,
+        var(--cor-fundo-4) 75%,
+        var(--cor-fundo-5) 100%
+    );
+
+    --fonte-principal: "Montserrat", sans-serif;
+}
+
+/* ========================== RESET ========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--fonte-principal);
+    list-style: none;
+}
+
+body {
+    background: var(--gradiente-fundo);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    min-height: 100vh;
+    min-height: 100dvh; /* altura real da tela no celular (descontando a barra do navegador) */
+    display: flex;
+    flex-direction: column;
+    padding-top: 90px;
+    color: var(--cor-texto-principal);
+    position: relative;
+}
+
+/* ========================== PATINHAS FUNDO ========================== */
+/* Obs.: variáveis CSS não funcionam dentro de SVG em data URI,
+   então a cor da patinha (%236a4bbd = #6a4bbd) fica direto no código. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%236a4bbd' fill-opacity='0.10'%3E%3Ccircle cx='30' cy='40' r='11'/%3E%3Ccircle cx='50' cy='28' r='11'/%3E%3Ccircle cx='70' cy='40' r='11'/%3E%3Cellipse cx='50' cy='68' rx='23' ry='18'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 120px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+header, main, footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Rodapé sempre no fim da tela, mesmo em páginas com pouco conteúdo */
+main {
+    width: 100%;
+    flex: 1 0 auto;
+}
+
+footer {
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+/* ========================== HEADER ========================== */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    background: var(--cor-superficie);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 14px rgba(31, 47, 102, 0.12);
+    z-index: 100;
+}
+
+.logo img {
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+    border: 3px solid var(--cor-destaque);
+    object-fit: cover;
+}
+
+/* MENU */
+header nav ul {
+    display: flex;
+    gap: 30px;
+}
+
+header nav ul li a {
+    color: var(--cor-primaria);
+    text-decoration: none;
+    font-weight: 600;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+header nav ul li a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 3px;
+    background: var(--cor-destaque);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+header nav ul li a:hover::after,
+header nav ul li a.active-link::after {
+    width: 100%;
+}
+
+/* ================= BOTÃO DO MENU MOBILE (hambúrguer) ================= */
+.menu-toggle {
+    display: none;
+    position: relative;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid rgba(31, 47, 102, 0.15);
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.7);
+    /* traço do meio do ícone (o de cima e o de baixo são ::before e ::after) */
+    background-image: linear-gradient(var(--cor-primaria), var(--cor-primaria));
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 22px 2.5px;
+    font-size: 0;        /* esconde o caractere ☰ do HTML: o ícone é desenhado aqui */
+    color: transparent;
+    cursor: pointer;
+    transition: background-color 0.3s ease, background-size 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.menu-toggle::before,
+.menu-toggle::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 22px;
+    height: 2.5px;
+    margin: -1.25px 0 0 -11px;
+    border-radius: 2px;
+    background: var(--cor-primaria);
+    transition: transform 0.3s ease;
+}
+
+.menu-toggle::before { transform: translateY(-7px); }
+.menu-toggle::after  { transform: translateY(7px); }
+
+/* Menu aberto: o ícone vira um X (usa aria-expanded ou, se ele não existir, a classe .active do menu) */
+.menu-toggle[aria-expanded="true"] {
+    background-size: 0 2.5px;
+    background-color: rgba(var(--cor-destaque-rgb), 0.25);
+}
+.menu-toggle[aria-expanded="true"]::before { transform: rotate(45deg); }
+.menu-toggle[aria-expanded="true"]::after  { transform: rotate(-45deg); }
+
+header:has(#nav-menu.active) .menu-toggle {
+    background-size: 0 2.5px;
+    background-color: rgba(var(--cor-destaque-rgb), 0.25);
+}
+header:has(#nav-menu.active) .menu-toggle::before { transform: rotate(45deg); }
+header:has(#nav-menu.active) .menu-toggle::after  { transform: rotate(-45deg); }
+
+.menu-toggle:focus-visible {
+    outline: 3px solid rgba(var(--cor-destaque-rgb), 0.6);
+    outline-offset: 2px;
+}
+
+/* ========================== CARROSSEL ========================== */
+main.home {
+    min-height: calc(100vh - 90px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 40px;
+}
+
+.list {
+    position: relative;
+    width: 100%;
+    min-height: 420px;
+}
+
+.item {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    pointer-events: none;
+}
+
+.item.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* IMAGEM */
+.product-img {
+    flex: 1;
+    max-width: 400px;
+    height: 280px; /* altura fixa */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* corta o excesso */
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(31, 47, 102, 0.25);
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* padroniza TODAS */
+    border-radius: 20px;
+}
+
+.img-ajuste-topo {
+    object-position: center 35%;
+}
+
+/* TEXTO */
+.content {
+    flex: 1;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.product-tag {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--cor-destaque-texto);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.product-name {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+}
+
+.description {
+    line-height: 1.6;
+    color: var(--cor-primaria);
+}
+
+/* BOTÃO */
+.btn {
+    display: inline-block;
+    background-color: var(--cor-destaque);
+    color: var(--cor-primaria);
+    padding: 10px 22px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(var(--cor-destaque-rgb), 0.55);
+}
+
+/* SETAS */
+.arrows {
+    position: absolute;
+    width: 100%;
+    top: 50%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    padding: 0 20px;
+    pointer-events: none;
+}
+
+.arrow-btn {
+    pointer-events: all;
+    background: var(--cor-primaria);
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.arrow-btn:hover {
+    transform: scale(1.1);
+}
+
+/* INDICADORES */
+.indicators {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.numbers {
+    font-weight: 700;
+    color: var(--cor-primaria);
+}
+
+.dots {
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(31, 47, 102, 0.3);
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.dot:hover {
+    transform: scale(1.2);
+}
+
+.dot.active {
+    background: var(--cor-destaque);
+}
+
+/* ========================== FOOTER ========================== */
+footer {
+    text-align: center;
+    padding: 20px 12px;
+    font-size: 0.85rem;
+    background: var(--cor-superficie);
+    color: var(--cor-primaria);
+}
+
+/* ================= RESPONSIVO ================= */
+@media (max-width: 768px) {
+
+    header {
+        padding: 0 20px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Painel: sempre existe, mas fica invisível; ao abrir, desce suavemente.
+       Sem backdrop-filter aqui: o header já tem blur e o navegador ignora blur aninhado.
+       O que impede o vazamento do fundo é a opacidade quase total. */
+    #nav-menu {
+        position: absolute;
+        top: 90px;
+        left: 0;
+        right: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        padding: 8px 20px 20px;
+        background: var(--cor-superficie-forte);
+        border-radius: 0 0 26px 26px;
+        box-shadow: 0 24px 40px rgba(31, 47, 102, 0.18);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-12px);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+    }
+
+    #nav-menu.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+    }
+
+    #nav-menu ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    /* Divisórias finas entre os itens */
+    #nav-menu ul li {
+        border-bottom: 1px solid rgba(31, 47, 102, 0.08);
+    }
+
+    #nav-menu ul li:last-child {
+        border-bottom: none;
+    }
+
+    /* Cada link vira uma linha grande, fácil de tocar */
+    #nav-menu ul li a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 17px 16px;
+        border-radius: 14px;
+        font-size: 1.05rem;
+        letter-spacing: 0.3px;
+    }
+
+    /* A setinha à direita substitui o sublinhado do menu de computador */
+    #nav-menu ul li a::after,
+    #nav-menu ul li a:hover::after,
+    #nav-menu ul li a.active-link::after {
+        content: "›";
+        position: static;
+        width: auto;
+        height: auto;
+        background: none;
+        border-radius: 0;
+        font-size: 1.6rem;
+        line-height: 1;
+        color: var(--cor-primaria);
+        opacity: 0.4;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    #nav-menu ul li a:hover,
+    #nav-menu ul li a:active {
+        background: rgba(31, 47, 102, 0.06);
+    }
+
+    #nav-menu ul li a:hover::after,
+    #nav-menu ul li a:active::after {
+        transform: translateX(4px);
+        opacity: 0.8;
+    }
+
+    /* Página atual: fundo laranja suave + barrinha lateral */
+    #nav-menu ul li a.active-link {
+        background: rgba(var(--cor-destaque-rgb), 0.16);
+        font-weight: 700;
+    }
+
+    #nav-menu ul li a.active-link::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 22%;
+        bottom: 22%;
+        width: 4px;
+        border-radius: 4px;
+        background: var(--cor-destaque);
+    }
+
+    #nav-menu ul li a.active-link::after {
+        color: var(--cor-destaque-texto);
+        opacity: 1;
+    }
+
+    /* Links entram em sequência quando o menu abre */
+    #nav-menu.active ul li {
+        animation: menu-item-in 0.3s ease both;
+    }
+    #nav-menu.active ul li:nth-child(2) { animation-delay: 0.04s; }
+    #nav-menu.active ul li:nth-child(3) { animation-delay: 0.08s; }
+    #nav-menu.active ul li:nth-child(4) { animation-delay: 0.12s; }
+    #nav-menu.active ul li:nth-child(5) { animation-delay: 0.16s; }
+
+    .item {
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
+    }
+
+    .content {
+        align-items: center;
+    }
+
+    .arrows {
+        display: none;
+    }
+
+    /* rodapé fino, centralizado e em uma linha só; a letra se ajusta à largura da tela */
+    footer {
+        padding: 9px 12px;
+        font-size: clamp(0.6rem, 2.9vw, 0.75rem);
+        line-height: 1.3;
+        white-space: nowrap;
+    }
+
+    /* botão flutuante do WhatsApp fica logo acima da faixa do rodapé (não cobre o texto) */
+    body .whatsapp-fixo {
+        bottom: 48px;
+    }
+}
+
+/* ========================== PÁGINAS INTERNAS (VISITAS) ========================== */
+.page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+.page-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.page-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--cor-primaria);
+    max-width: 700px;
+}
+
+.page-lead {
+    line-height: 1.7;
+    max-width: 700px;
+    color: var(--cor-primaria);
+}
+
+.page-section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+}
+
+/* CARDS */
+.card {
+    background: var(--cor-superficie);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(31, 47, 102, 0.15);
+    color: var(--cor-primaria);
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.card p {
+    line-height: 1.6;
+}
+
+.card-destaque {
+    border-left: 6px solid var(--cor-destaque);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* PASSOS */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 12px;
+    border-radius: 50%;
+    background: var(--cor-destaque);
+    color: var(--cor-primaria);
+    font-weight: 700;
+}
+
+/* FORMULÁRIO */
+.form-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo-full {
+    grid-column: 1 / -1;
+}
+
+.campo label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid rgba(31, 47, 102, 0.25);
+    border-radius: 12px;
+    background: #ffffff;
+    color: var(--cor-primaria);
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.campo textarea {
+    resize: vertical;
+}
+
+.campo input:focus-visible,
+.campo select:focus-visible,
+.campo textarea:focus-visible,
+.btn:focus-visible,
+.arrow-btn:focus-visible {
+    outline: none;
+    border-color: var(--cor-destaque);
+    box-shadow: 0 0 0 3px rgba(var(--cor-destaque-rgb), 0.35);
+}
+
+.form-erro {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #fff1e0;
+    border-left: 5px solid var(--cor-destaque-texto);
+    color: #7a3300;
+    font-weight: 600;
+}
+
+.btn-form {
+    align-self: flex-start;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (max-width: 768px) {
+    .page {
+        padding-top: 24px;
+        gap: 40px;
+    }
+
+    .page-hero {
+        align-items: center;
+        text-align: center;
+    }
+
+    .page-title {
+        font-size: 1.7rem;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-form {
+        align-self: stretch;
+        text-align: center;
+    }
+}
+
+/* ========================== FORMULÁRIO: ERROS E AJUDAS ========================== */
+.erro-campo {
+    color: #b3261e;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.campo [aria-invalid="true"] {
+    border-color: #b3261e;
+}
+
+.resumo-dias {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(var(--cor-destaque-rgb), 0.2);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.contador-obs {
+    align-self: flex-end;
+    font-size: 0.8rem;
+    opacity: 0.75;
+}
+
+/* ========================== ANIMAÇÃO DO MENU ========================== */
+@keyframes menu-item-in {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================== MOVIMENTO REDUZIDO ========================== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    #nav-menu,
+    #nav-menu.active,
+    .menu-toggle,
+    .menu-toggle::before,
+    .menu-toggle::after {
+        transition: none;
+    }
+
+    #nav-menu.active ul li {
+        animation: none;
+    }
+}

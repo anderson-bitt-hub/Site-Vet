@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visitas em Casa | Gabriela Mazzotti</title>
+    <meta name="description" content="Solicite orçamento para visitas em casa para cães e gatos.">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="visitas.css">
+</head>
+<body class="fade-page">
+<header>
+    <div class="logo">
+        <img src="img/logo.jfif" alt="Logo Gabriela Mazzotti">
+    </div>
+
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Abrir menu">☰</button>
+
+    <nav id="nav-menu">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="servicos.html">Serviços</a></li>
+            <li><a href="visitas.html" class="active-link">Visitas</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="visitas-page">
+    <h2 class="titulo-visitas">Orçamento para Visitas em Casa</h2>
+
+    <form class="form-visitas" id="form-visitas">
+        <label>
+            Nome
+            <input type="text" name="nome" autocomplete="name" required>
+        </label>
+
+        <label>
+            Tipo de residência
+            <select id="tipo-residencia" name="tipo_residencia" required>
+                <option value="" selected disabled>Selecione</option>
+                <option value="Casa">Casa</option>
+                <option value="Apartamento">Apartamento</option>
+            </select>
+        </label>
+
+        <label>
+            <span id="label-numero">N° da casa / N° do apartamento</span>
+            <input type="text" id="numero-residencia" name="numero_residencia" placeholder="Ex.: 125 ou 3º andar" required>
+        </label>
+
+        <label class="campo-largo">
+            Rua
+            <input type="text" name="rua" autocomplete="street-address" placeholder="Nome da rua" required>
+        </label>
+
+        <label>
+            Bairro
+            <input type="text" name="bairro" autocomplete="address-level2" required>
+        </label>
+
+        <label>
+            Ponto de referência <span class="campo-opcional">(opcional)</span>
+            <input type="text" name="referencia" placeholder="Ex.: perto da praça">
+        </label>
+
+        <label>
+            Início da viagem
+            <input type="date" id="inicio" name="inicio" required>
+        </label>
+
+        <label>
+            Fim da viagem
+            <input type="date" id="fim" name="fim" required>
+        </label>
+
+        <label>
+            Quantidade de cães
+            <input type="number" id="caes" name="caes" min="0" value="0">
+        </label>
+
+        <label>
+            Quantidade de gatos
+            <input type="number" id="gatos" name="gatos" min="0" value="0">
+        </label>
+
+        <label class="campo-largo">
+            Precisa de medicação?
+            <select id="medicacao" name="medicacao" required>
+                <option value="Não">Não</option>
+                <option value="Sim">Sim</option>
+            </select>
+        </label>
+
+        <label class="campo-largo" id="campo-medicamentos" hidden>
+            Quais medicações?
+            <textarea name="medicamentos" placeholder="Informe o nome, quantidade e horários dos medicamentos"></textarea>
+        </label>
+
+        <label class="campo-largo">
+            Observações
+            <textarea name="obs" placeholder="Horários, cuidados especiais ou outras informações"></textarea>
+        </label>
+
+        <p class="form-erro" id="form-erro" hidden></p>
+        <button class="form-submit" type="submit">Enviar pelo WhatsApp</button>
+    </form>
+</main>
+
+<footer>
+    &copy; 2027 Gabriela Mazzotti. Todos os direitos reservados.
+</footer>
+
+<script src="scripts.js"></script>
+</body>
+</html>

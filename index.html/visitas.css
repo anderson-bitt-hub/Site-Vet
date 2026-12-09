@@ -1,0 +1,120 @@
+.visitas-page {
+    width: min(920px, calc(100% - 32px));
+    margin: 48px auto;
+}
+
+.titulo-visitas {
+    margin: 0 0 28px;
+    color: var(--cor-primaria);
+    text-align: center;
+}
+
+.form-visitas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    padding: 28px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    background: var(--cor-superficie);
+}
+
+.form-visitas label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--cor-primaria);
+    font-weight: 600;
+}
+
+.campo-opcional {
+    color: var(--cor-texto);
+    font-size: 0.82rem;
+    font-weight: 400;
+}
+
+.form-visitas input,
+.form-visitas select,
+.form-visitas textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    padding: 12px;
+    font: inherit;
+    color: var(--cor-texto);
+    background: #fff;
+}
+
+.form-visitas textarea,
+.form-visitas .campo-largo,
+.form-visitas .form-erro,
+.form-visitas .form-submit {
+    grid-column: 1 / -1;
+}
+
+.form-visitas textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-erro {
+    color: #a12626;
+    font-weight: 600;
+}
+
+.form-submit {
+    border: 0;
+    border-radius: 6px;
+    padding: 14px 20px;
+    background: var(--cor-destaque);
+    color: var(--cor-superficie-forte);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.form-submit:hover {
+    opacity: 0.9;
+}
+
+/* ========== RESPONSIVO ========== */
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 640px) {
+    .visitas-page {
+        margin: 28px auto;
+    }
+
+    .titulo-visitas {
+        margin-bottom: 22px;
+        font-size: 1.5rem;
+    }
+
+    .form-visitas {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 20px 16px;
+    }
+
+    .form-visitas input,
+    .form-visitas select,
+    .form-visitas textarea {
+        padding: 14px 12px; /* um pouco maior para facilitar no toque */
+    }
+
+    .form-visitas textarea,
+    .form-visitas .campo-largo,
+    .form-visitas .form-erro,
+    .form-visitas .form-submit {
+        grid-column: auto;
+    }
+
+    .form-submit {
+        padding: 16px 20px; /* botão mais alto e fácil de clicar */
+        font-size: 1.05rem;
+    }
+}
